@@ -1,0 +1,38 @@
+⛔ STOP! DO NOT USE CLOUDFLARE WORKERS FOR THIS PROJECT
+
+This is a STATIC WEBSITE.
+It does NOT need:
+- Cloudflare Workers
+- D1 Database
+- Any backend
+
+ERROR YOU ARE SEEING:
+"Database exists but could not retrieve ID"
+
+WHY THIS ERROR:
+The platform is trying to create a D1 database automatically.
+But this project is 100% static HTML/CSS/JS.
+
+SOLUTION:
+DO NOT deploy to Cloudflare Workers!
+
+USE THESE INSTEAD:
+✅ GitHub Pages (recommended)
+✅ Netlify
+✅ Vercel
+✅ Any static hosting
+
+HOW TO DEPLOY:
+1. Go to github.com
+2. Create new repository
+3. Upload these files:
+   - index.html
+   - blog.html
+   - notices.html
+   - style.css
+   - script.js
+   - loading.css
+4. Enable GitHub Pages in Settings
+5. Done!
+
+THIS PROJECT DOES NOT WORK WITH CLOUDFLARE WORKERS.

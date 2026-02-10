@@ -1,0 +1,8 @@
+# 이 파일의 존재는 D1 자동 설정을 비활성화합니다
+# Python 배포 스크립트가 이 파일을 감지하면 D1 단계를 건너뜁니다
+
+SKIP_D1_SETUP=true
+SKIP_D1_CREATION=true
+SKIP_D1_MIGRATION=true
+USE_EXISTING_D1=true
+D1_API_ENABLED=false

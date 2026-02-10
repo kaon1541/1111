@@ -1,0 +1,55 @@
+{
+  "platform": "static",
+  "type": "static-website",
+  "framework": "html",
+  "buildCommand": null,
+  "outputDirectory": "./",
+  "installCommand": null,
+  "devCommand": null,
+  "schemaGeneration": false,
+  "autoDetectSchema": false,
+  "includeD1": false,
+  "database": {
+    "enabled": false,
+    "type": "none",
+    "autoCreate": false,
+    "schemaFile": null
+  },
+  "functions": {
+    "enabled": false
+  },
+  "workers": {
+    "enabled": false,
+    "platform": "none"
+  },
+  "cloudflare": {
+    "workers": false,
+    "d1": false,
+    "pages": false
+  },
+  "d1": {
+    "enabled": false,
+    "autoCreate": false,
+    "autoDetect": false
+  },
+  "staticFiles": [
+    "index.html",
+    "blog.html",
+    "notices.html",
+    "style.css",
+    "script.js",
+    "loading.css"
+  ],
+  "ignorePatterns": [
+    "schema.json",
+    "*.schema.json",
+    "database.json",
+    "wrangler.toml",
+    "wrangler.json",
+    "src/",
+    "migrations/",
+    ".cloudflare/",
+    ".wrangler/",
+    "*.sql"
+  ]
+}

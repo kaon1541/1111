@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="서포트리 - 자영업자를 위한 카드매출 할인매매 솔루션">
+    <title>서포트리 | 카드매출 선지급 솔루션</title>
+    <link rel="icon" href="https://www.genspark.ai/api/files/s/zkcrRd17" type="image/png">
+    <!-- 폰트 먼저 로드 (깨짐 방지) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="loading.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="loading">
+    <!-- 멋진 로딩 스크린 -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-container">
+            <!-- 흰색 로고 -->
+            <div class="loading-logo">
+                <img src="https://www.genspark.ai/api/files/s/zkcrRd17" alt="Supportree Logo">
+            </div>
+            
+            <!-- 게이지 바 -->
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            
+            <!-- 영어 텍스트 (글자별 애니메이션) -->
+            <div class="loading-text">
+                <span class="loading-letter" style="animation-delay: 0s;">S</span>
+                <span class="loading-letter" style="animation-delay: 0.1s;">u</span>
+                <span class="loading-letter" style="animation-delay: 0.2s;">p</span>
+                <span class="loading-letter" style="animation-delay: 0.3s;">p</span>
+                <span class="loading-letter" style="animation-delay: 0.4s;">o</span>
+                <span class="loading-letter" style="animation-delay: 0.5s;">r</span>
+                <span class="loading-letter" style="animation-delay: 0.6s;">t</span>
+                <span class="loading-letter" style="animation-delay: 0.7s;">r</span>
+                <span class="loading-letter" style="animation-delay: 0.8s;">e</span>
+                <span class="loading-letter" style="animation-delay: 0.9s;">e</span>
+            </div>
+            
+            <!-- 한글 서브타이틀 -->
+            <div class="loading-subtitle">자영업자를 위한 카드매출 솔루션</div>
+        </div>
+    </div>
+
+    <!-- 네비게이션 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo-section">
+                    <img src="https://www.genspark.ai/api/files/s/zkcrRd17" 
+                         alt="Supportree Logo" 
+                         class="logo-icon"
+                         onerror="this.style.display='none'">
+                    <div class="logo-text">Supportree</div>
+                </a>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">서포트리 소개</a>
+                    <a href="blog.html" class="nav-link">커뮤니티</a>
+                    <a href="notices.html" class="nav-link">고객지원</a>
+                </nav>
+                <!-- 모바일 햄버거 메뉴 -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="메뉴 열기">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <div class="operating-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                        </svg>
+                        365일 24시간 운영
+                    </div>
+                    <h1 class="hero-title">
+                        카드 매출 기반<br>
+                        <span class="gradient-text">할인매매</span> 솔루션
+                    </h1>
+                    <p class="hero-subtitle">
+                        신용 조회 영향 없이, 카드매출 기반으로<br>
+                        필요한 시점에 운영 자금을 확보하세요
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">500억+</div>
+                            <div class="stat-label">누적 지급액</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">10,000+</div>
+                            <div class="stat-label">이용 사업자</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">고객 만족도</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-cta">
+                        <a href="https://pf.kakao.com/_Ecxhxon/chat" target="_blank" class="btn-secondary btn-lg">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                <path d="M12 3c5.799 0 10.5 3.664 10.5 8.185 0 4.52-4.701 8.184-10.5 8.184a13.5 13.5 0 0 1-1.727-.11l-4.408 2.883c-.501.265-.678.236-.472-.413l.892-3.678c-2.88-1.46-4.785-3.99-4.785-6.866C1.5 6.665 6.201 3 12 3z"/>
+                            </svg>
+                            <span>카카오채널 상담</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="app-header">
+                                <div class="app-time">14:30</div>
+                                <div class="app-title">서포트리</div>
+                            </div>
+                            <div class="app-content">
+                                <div class="balance-card">
+                                    <div class="balance-label">받을 수 있는 금액</div>
+                                    <div class="balance-amount">₩12,840,000</div>
+                                    <div class="balance-sub">전일 카드매출 기준</div>
+                                </div>
+                                
+                                <div class="quick-actions">
+                                    <button class="action-btn action-primary">즉시 신청</button>
+                                    <button class="action-btn action-secondary">한도 확인</button>
+                                </div>
+                                
+                                <div class="recent-transactions">
+                                    <div class="transaction-header">최근 거래</div>
+                                    <div class="transaction-item">
+                                        <div class="transaction-info">
+                                            <div class="transaction-date">2024.12.15</div>
+                                            <div class="transaction-desc">선지급 입금</div>
+                                        </div>
+                                        <div class="transaction-amount positive">+₩5,000,000</div>
+                                    </div>
+                                    <div class="transaction-item">
+                                        <div class="transaction-info">
+                                            <div class="transaction-date">2024.12.08</div>
+                                            <div class="transaction-desc">선지급 입금</div>
+                                        </div>
+                                        <div class="transaction-amount positive">+₩3,500,000</div>
+                                    </div>
+                                    <div class="transaction-item">
+                                        <div class="transaction-info">
+                                            <div class="transaction-date">2024.12.01</div>
+                                            <div class="transaction-desc">선지급 입금</div>
+                                        </div>
+                                        <div class="transaction-amount positive">+₩4,200,000</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-section">
+                                    <div class="progress-header">
+                                        <span>이번 달 누적</span>
+                                        <span class="progress-amount">₩8,500,000 / ₩12,000,000</span>
+                                    </div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 진행 흐름 -->
+    <section class="process-section" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>간단하게 시작하세요</h2>
+                <p>빠르고 투명한 3단계</p>
+            </div>
+
+            <!-- 요약형 3단계 -->
+            <div class="quick-summary">
+                <div class="summary-card" data-step="1">
+                    <div class="step-num">1일차</div>
+                    <h4>상담 및 계약</h4>
+                    <p>필요한 정보만 확인</p>
+                    <div class="feature-box">
+                        <!-- 계약서 아이콘 -->
+                        <div class="feature-visual contract-visual">
+                            <div class="contract-paper">
+                                <div class="contract-header"></div>
+                                <div class="contract-line"></div>
+                                <div class="contract-line"></div>
+                                <div class="contract-line short"></div>
+                                <div class="contract-signature">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                    </svg>
+                                    <span>서명</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arrow-divider">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                    </svg>
+                </div>
+                
+                <div class="summary-card" data-step="2">
+                    <div class="step-num">2일차</div>
+                    <h4>단말기 사용</h4>
+                    <p>매출 기준 자동 확인</p>
+                    <div class="feature-box">
+                        <!-- 카드 단말기 아이콘 -->
+                        <div class="feature-visual terminal-visual">
+                            <div class="terminal-device">
+                                <div class="terminal-screen">
+                                    <div class="terminal-amount">₩12,000</div>
+                                    <div class="terminal-status">승인완료</div>
+                                </div>
+                                <div class="terminal-buttons">
+                                    <div class="terminal-button"></div>
+                                    <div class="terminal-button"></div>
+                                    <div class="terminal-button"></div>
+                                    <div class="terminal-button"></div>
+                                </div>
+                                <div class="terminal-card-slot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arrow-divider">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                    </svg>
+                </div>
+                
+                <div class="summary-card" data-step="3">
+                    <div class="step-num">3일차</div>
+                    <h4>즉시 입금</h4>
+                    <p>확인 후 바로 지급</p>
+                    <div class="feature-box">
+                        <!-- 입금 완료 아이콘 -->
+                        <div class="feature-visual deposit-visual">
+                            <div class="deposit-animation">
+                                <div class="money-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                                        <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                                    </svg>
+                                </div>
+                                <div class="deposit-amount">₩8,500,000</div>
+                                <div class="deposit-check">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                    </svg>
+                                    <span>입금완료</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 단계별 상세 절차 제목 -->
+            <div class="process-intro-section">
+                <h3>단계별 상세 절차</h3>
+                <p>각 단계마다 투명하게 안내드리며, 고객님이 이해하기 쉽도록 진행합니다</p>
+            </div>
+
+            <!-- 모바일 전용 진입 버퍼 (관성 스크롤 방지) -->
+            <div class="mobile-entry-buffer"></div>
+
+            <!-- 7단계 원형 흐름 - 부모 섹션 (450vh 높이) -->
+            <div class="circle-flow-wrapper" id="circleFlowWrapper">
+                <!-- Fixed 콘텐츠 컨테이너 (Elementor Sticky 방식) -->
+                <div class="circle-flow-container" id="circleFlowSection">
+
+                    <!-- 카드 스테이지 -->
+                    <div class="circle-flow-stage">
+                    <!-- 중앙 카드들 -->
+                    <div class="flow-card" data-step="1">
+                        <div class="card-inner">
+                            <div class="step-badge">STEP 01</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                                    <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                                </svg>
+                            </div>
+                            <h3>상담 문의</h3>
+                            <p>전화 또는 카카오톡으로 간편하게 상담을 시작하세요</p>
+                            <div class="step-tags">
+                                <span class="tag">전화</span>
+                                <span class="tag">카카오톡</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-card" data-step="2">
+                        <div class="card-inner inverted">
+                            <div class="step-badge">STEP 02</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                                </svg>
+                            </div>
+                            <h3>과거 매출 확인</h3>
+                            <p>최근 3개월 간의 카드매출 데이터를 확인합니다</p>
+                            <div class="mini-chart">
+                                <div class="mini-bar" style="height: 60%"></div>
+                                <div class="mini-bar" style="height: 80%"></div>
+                                <div class="mini-bar" style="height: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-card" data-step="3">
+                        <div class="card-inner">
+                            <div class="step-badge">STEP 03</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                                    <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                                </svg>
+                            </div>
+                            <h3>한도 산정</h3>
+                            <p>과거 매출 기반으로 할인매매 한도를 산정합니다</p>
+                            <div class="limit-display">₩12,000,000</div>
+                        </div>
+                    </div>
+
+                    <div class="flow-card" data-step="4">
+                        <div class="card-inner inverted">
+                            <div class="step-badge">STEP 04</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </div>
+                            <h3>진행 여부 확인</h3>
+                            <p>한도 및 상환 조건을 확인하고 진행 여부를 결정합니다</p>
+                            <div class="step-tags">
+                                <span class="tag">한도 안내</span>
+                                <span class="tag">조건 확인</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-card" data-step="5">
+                        <div class="card-inner">
+                            <div class="step-badge">STEP 05</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                                </svg>
+                            </div>
+                            <h3>계약서 작성</h3>
+                            <p>할인매매 및 단말기 계약서를 작성합니다</p>
+                            <div class="contract-visual">
+                                <div class="contract-line"></div>
+                                <div class="contract-line"></div>
+                                <div class="contract-sign">✓ 서명</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-card" data-step="6">
+                        <div class="card-inner inverted">
+                            <div class="step-badge">STEP 06</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                                    <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+                                </svg>
+                            </div>
+                            <h3>단말기 발송 및 사용</h3>
+                            <p>서포트리 전용 단말기를 매장에서 사용합니다</p>
+                            <div class="step-tags">
+                                <span class="tag">단말기 발송</span>
+                                <span class="tag">매장 설치</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-card" data-step="7">
+                        <div class="card-inner">
+                            <div class="step-badge">STEP 07</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
+                                    <path d="M11 17h2v-1h1c.55 0 1-.45 1-1v-3c0-.55-.45-1-1-1h-3v-1h4V8h-2V7h-2v1h-1c-.55 0-1 .45-1 1v3c0 .55.45 1 1 1h3v1H9v2h2v1zm9-13H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V6h16v12z"/>
+                                </svg>
+                            </div>
+                            <h3>사용 확인 후 입금</h3>
+                            <p>단말기 사용이 확인되면 약정 금액을 입금합니다</p>
+                            <div class="deposit-check-normal">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                <span>입금 완료</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 진행 인디케이터 -->
+                    <div class="progress-indicator">
+                            <div class="step-counter">
+                                <span class="current-step">1</span>
+                                <span class="divider">/</span>
+                                <span class="total-steps">7</span>
+                            </div>
+                            <div class="nav-buttons">
+                                <button class="nav-btn nav-prev" id="navPrev" aria-label="이전 단계" style="display: none;">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                                    </svg>
+                                </button>
+                                <button class="nav-btn nav-next" id="navNext" aria-label="다음 단계" style="display: none;">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button class="skip-btn" id="skipBtn2">
+                                <span>다음으로 넘어가기</span>
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </button>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 강점 섹션 -->
+    <section class="benefits-section" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>서포트리를 믿는 이유가 있습니다</h2>
+                <p>누적 500억원 이상의 신뢰</p>
+            </div>
+
+            <!-- 실시간 승인 현황 (새 디자인) -->
+            <div class="realtime-approvals-new">
+                <div class="approvals-header-new">
+                    <div class="header-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <span>실시간</span>
+                    </div>
+                    <h3>실시간 승인 현황</h3>
+                </div>
+                <div class="approval-feed-new" id="approvalFeed">
+                    <!-- JavaScript로 동적 추가 (3개씩) -->
+                </div>
+            </div>
+
+            <!-- 4가지 강점 -->
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                            <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
+                        </svg>
+                    </div>
+                    <h3>신속한 진행</h3>
+                    <p>신청부터 입금까지<br>최단 3일 완료</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/>
+                        </svg>
+                    </div>
+                    <h3>합리적 수수료</h3>
+                    <p>투명하고 명확한<br>정산 구조</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                            <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+                        </svg>
+                    </div>
+                    <h3>소상공인 맞춤</h3>
+                    <p>업종별 맞춤형<br>전문 상담</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                        </svg>
+                    </div>
+                    <h3>신용 영향 없음</h3>
+                    <p>개인 신용점수에<br>영향 없이 이용</p>
+                </div>
+            </div>
+
+            <!-- 신뢰 지표 (새 디자인) -->
+            <div class="trust-metrics-new">
+                <div class="metric-card-new">
+                    <div class="metric-circle-container">
+                        <svg class="metric-svg" viewBox="0 0 120 120">
+                            <circle class="metric-bg" cx="60" cy="60" r="52" />
+                            <circle class="metric-progress" cx="60" cy="60" r="52" data-progress="90" />
+                        </svg>
+                        <div class="metric-value-new">
+                            <span class="metric-number-new" data-target="500">0</span>
+                            <span class="metric-unit-new">억원+</span>
+                        </div>
+                    </div>
+                    <div class="metric-label-new">누적 지급액</div>
+                    <div class="metric-desc">2024년 기준</div>
+                </div>
+
+                <div class="metric-card-new">
+                    <div class="metric-circle-container">
+                        <svg class="metric-svg" viewBox="0 0 120 120">
+                            <circle class="metric-bg" cx="60" cy="60" r="52" />
+                            <circle class="metric-progress cyan" cx="60" cy="60" r="52" data-progress="85" />
+                        </svg>
+                        <div class="metric-value-new">
+                            <span class="metric-number-new" data-target="10000">0</span>
+                            <span class="metric-unit-new">명+</span>
+                        </div>
+                    </div>
+                    <div class="metric-label-new">이용 고객</div>
+                    <div class="metric-desc">전국 자영업자</div>
+                </div>
+
+                <div class="metric-card-new">
+                    <div class="metric-circle-container">
+                        <svg class="metric-svg" viewBox="0 0 120 120">
+                            <circle class="metric-bg" cx="60" cy="60" r="52" />
+                            <circle class="metric-progress" cx="60" cy="60" r="52" data-progress="98" />
+                        </svg>
+                        <div class="metric-value-new">
+                            <span class="metric-number-new" data-target="98">0</span>
+                            <span class="metric-unit-new">%</span>
+                        </div>
+                    </div>
+                    <div class="metric-label-new">고객 만족도</div>
+                    <div class="metric-desc">5점 만점 기준</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 고객 후기 -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>실제 사업자들의 이야기</h2>
+                <p>서포트리와 함께 성장하는 사업자들</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="profile-avatar">김</div>
+                        <div class="profile-info">
+                            <div class="profile-name">김사장님</div>
+                            <div class="profile-business">카페 운영</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <span class="rating-score">5.0</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "주말에도 바로 입금되어서 정말 좋았습니다. 급한 자금이 필요할 때 큰 도움이 되었어요."
+                    </p>
+                    <div class="testimonial-tags">
+                        <span class="tag">신속한 승인</span>
+                        <span class="tag">친절한 상담</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="profile-avatar">이</div>
+                        <div class="profile-info">
+                            <div class="profile-name">이사장님</div>
+                            <div class="profile-business">온라인 쇼핑몰</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <span class="rating-score">5.0</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "신용 조회 없이 한도 확인할 수 있어서 부담 없이 이용했습니다. 매출만 있으면 바로 가능해요."
+                    </p>
+                    <div class="testimonial-tags">
+                        <span class="tag">간편한 절차</span>
+                        <span class="tag">신용 영향 無</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="profile-avatar">박</div>
+                        <div class="profile-info">
+                            <div class="profile-name">박사장님</div>
+                            <div class="profile-business">음식점 운영</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <span class="rating-score">5.0</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "필요할 때 바로 자금을 확보할 수 있어서 재료 구입이나 인건비 지급이 훨씬 수월해졌습니다."
+                    </p>
+                    <div class="testimonial-tags">
+                        <span class="tag">빠른 입금</span>
+                        <span class="tag">합리적 수수료</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="profile-avatar">최</div>
+                        <div class="profile-info">
+                            <div class="profile-name">최대표님</div>
+                            <div class="profile-business">소매업</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#FFD700" width="16" height="16">
+                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                        </svg>
+                        <span class="rating-score">5.0</span>
+                    </div>
+                    <p class="testimonial-text">
+                        "서류가 간편해서 좋았어요. 복잡한 절차 없이 빠르게 진행돼서 사업 운영이 수월합니다."
+                    </p>
+                    <div class="testimonial-tags">
+                        <span class="tag">간편한 서류</span>
+                        <span class="tag">전문 상담</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 섹션 -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>지금 바로 시작하세요</h2>
+                <p>언제, 어디서든 상담 가능합니다</p>
+                <div class="cta-buttons">
+                    <a href="https://pf.kakao.com/_Ecxhxon/chat" target="_blank" class="btn-cta btn-kakao">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M12 3c5.799 0 10.5 3.664 10.5 8.185 0 4.52-4.701 8.184-10.5 8.184a13.5 13.5 0 0 1-1.727-.11l-4.408 2.883c-.501.265-.678.236-.472-.413l.892-3.678c-2.88-1.46-4.785-3.99-4.785-6.866C1.5 6.665 6.201 3 12 3z"/>
+                        </svg>
+                        카카오채널 상담
+                    </a>
+                </div>
+                <p class="cta-info">평일 9:00 ~ 18:00 운영 (주말 및 공휴일 제외)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ 섹션 -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>자주 묻는 질문</h2>
+                <p>서포트리 서비스에 대해 궁금하신 점을 확인하세요</p>
+            </div>
+            
+            <div class="faq-container">
+                <!-- FAQ 아이템 1 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">Q</span>
+                        <span class="faq-text">서포트리 서비스는 어떻게 이용하나요?</span>
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" width="24" height="24">
+                            <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <span class="faq-icon-answer">A</span>
+                        <p>카카오채널로 간단한 정보를 입력하시면 담당자가 빠르게 연락드립니다. 신청 후 심사를 거쳐 즉시 입금이 가능합니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 아이템 2 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">Q</span>
+                        <span class="faq-text">신청 자격이 어떻게 되나요?</span>
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" width="24" height="24">
+                            <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <span class="faq-icon-answer">A</span>
+                        <p>사업자등록증을 보유한 자영업자라면 누구나 신청 가능합니다. 카드 매출이 발생하는 업종이면 업종 제한 없이 이용하실 수 있습니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 아이템 3 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">Q</span>
+                        <span class="faq-text">수수료는 얼마인가요?</span>
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" width="24" height="24">
+                            <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <span class="faq-icon-answer">A</span>
+                        <p>매출액과 신청 금액에 따라 수수료가 차등 적용됩니다. 정확한 수수료는 상담을 통해 안내해드립니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 아이템 4 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">Q</span>
+                        <span class="faq-text">입금은 얼마나 걸리나요?</span>
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" width="24" height="24">
+                            <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <span class="faq-icon-answer">A</span>
+                        <p>승인이 완료되면 즉시 입금됩니다. 보통 신청 후 당일 내 입금이 가능하며, 긴급한 경우 더 빠른 처리도 가능합니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 아이템 5 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">Q</span>
+                        <span class="faq-text">정산은 어떻게 이루어지나요?</span>
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" width="24" height="24">
+                            <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <span class="faq-icon-answer">A</span>
+                        <p>카드사로부터 매출이 정산되면 자동으로 정산됩니다. 정산 내역은 실시간으로 확인하실 수 있습니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 아이템 6 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon">Q</span>
+                        <span class="faq-text">이용 중 문제가 생기면 어떻게 하나요?</span>
+                        <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" width="24" height="24">
+                            <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <span class="faq-icon-answer">A</span>
+                        <p>고객센터(1660-1241) 또는 카카오채널을 통해 언제든지 문의하실 수 있습니다. 평일 9시부터 18시까지 운영하며, 긴급 상황 시 신속하게 대응해드립니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- 1칸: 회사 정보 -->
+                <div class="footer-section">
+                    <h4>회사 정보</h4>
+                    <p>부산광역시 해운대구 아랫반송로 90번길 25-7, 3층(반송동)</p>
+                    <p>사업자번호: 152-81-04214</p>
+                    <p>대표자: 이동근</p>
+                </div>
+
+                <!-- 2칸: 고객센터 -->
+                <div class="footer-section">
+                    <h4>고객센터</h4>
+                    <p>전화: 1660-1241</p>
+                    <p>이메일: supportree1660@naver.com</p>
+                    <p>운영시간: 평일 9:00 ~ 18:00</p>
+                </div>
+
+                <!-- 3칸: 로고, 설명, 빠른 상담 -->
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="https://www.genspark.ai/api/files/s/zkcrRd17" alt="Supportree" class="footer-logo-icon">
+                        <span class="footer-logo-text">Supportree</span>
+                    </div>
+                    <p class="footer-desc">자영업자를 위한 카드매출 할인매매 솔루션</p>
+                    <h4>빠른 상담</h4>
+                    <a href="https://pf.kakao.com/_Ecxhxon/chat" target="_blank" class="footer-btn">카카오채널 상담</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Supportree. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 모바일 메뉴 오버레이 -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-content">
+            <button class="mobile-menu-close" id="mobileMenuClose" aria-label="메뉴 닫기">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+            <nav class="mobile-menu-nav">
+                <a href="index.html" class="mobile-menu-link">서포트리 소개</a>
+                <a href="blog.html" class="mobile-menu-link">커뮤니티</a>
+                <a href="notices.html" class="mobile-menu-link">고객지원</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 플로팅 버튼 -->
+    <div class="floating-buttons">
+        <a href="https://pf.kakao.com/_Ecxhxon/chat" target="_blank" class="floating-btn floating-kakao" aria-label="카카오채널 상담">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                <path d="M12 3c5.799 0 10.5 3.664 10.5 8.185 0 4.52-4.701 8.184-10.5 8.184a13.5 13.5 0 0 1-1.727-.11l-4.408 2.883c-.501.265-.678.236-.472-.413l.892-3.678c-2.88-1.46-4.785-3.99-4.785-6.866C1.5 6.665 6.201 3 12 3z"/>
+            </svg>
+        </a>
+    </div>
+
+<!-- 기존 스크립트 -->
+<script src="script.js"></script>
+</body>
+</html>

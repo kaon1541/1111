@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>블로그 - Supportree</title>
+    <link rel="icon" href="https://www.genspark.ai/api/files/s/zkcrRd17" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .blog-page {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+        }
+        
+        .blog-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .blog-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1A1A1A;
+            margin-bottom: 16px;
+        }
+        
+        .blog-header p {
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 102, 255, 0.15);
+        }
+        
+        .blog-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+        }
+        
+        .blog-content {
+            padding: 28px;
+        }
+        
+        .blog-date {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        
+        .blog-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .blog-excerpt {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .blog-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s ease;
+        }
+        
+        .blog-link:hover {
+            gap: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-page {
+                padding: 100px 0 60px;
+            }
+            
+            .blog-header h1 {
+                font-size: 36px;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo-section">
+                    <img src="https://www.genspark.ai/api/files/s/zkcrRd17" 
+                         alt="Supportree Logo" 
+                         class="logo-icon"
+                         onerror="this.style.display='none'">
+                    <div class="logo-text">Supportree</div>
+                </a>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">서포트리 소개</a>
+                    <a href="blog.html" class="nav-link">커뮤니티</a>
+                    <a href="notices.html" class="nav-link">고객지원</a>
+                </nav>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 블로그 페이지 -->
+    <div class="blog-page">
+        <div class="container">
+            <div class="blog-header">
+                <h1>서포트리 블로그</h1>
+                <p>자영업자를 위한 유용한 정보와 팁을 공유합니다</p>
+            </div>
+            
+            <div class="blog-grid">
+                <!-- 블로그 카드 1 -->
+                <div class="blog-card">
+                    <div class="blog-image"></div>
+                    <div class="blog-content">
+                        <div class="blog-date">2024년 2월 10일</div>
+                        <h3 class="blog-title">카드매출 선정산 서비스란?</h3>
+                        <p class="blog-excerpt">자영업자들의 자금 유동성을 높이는 카드매출 선정산 서비스에 대해 자세히 알아보세요.</p>
+                        <a href="#" class="blog-link">
+                            자세히 보기 →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 블로그 카드 2 -->
+                <div class="blog-card">
+                    <div class="blog-image"></div>
+                    <div class="blog-content">
+                        <div class="blog-date">2024년 2월 5일</div>
+                        <h3 class="blog-title">자영업자 자금관리 노하우</h3>
+                        <p class="blog-excerpt">효율적인 자금 관리를 위한 실전 팁과 전략을 소개합니다.</p>
+                        <a href="#" class="blog-link">
+                            자세히 보기 →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 블로그 카드 3 -->
+                <div class="blog-card">
+                    <div class="blog-image"></div>
+                    <div class="blog-content">
+                        <div class="blog-date">2024년 1월 28일</div>
+                        <h3 class="blog-title">서포트리 이용 후기</h3>
+                        <p class="blog-excerpt">실제 이용 고객들의 생생한 경험담을 들어보세요.</p>
+                        <a href="#" class="blog-link">
+                            자세히 보기 →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>회사 정보</h4>
+                    <p>부산광역시 해운대구 아랫반송로 90번길 25-7, 3층(반송동)</p>
+                    <p>사업자번호: 152-81-04214</p>
+                    <p>대표자: 이동근</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>고객센터</h4>
+                    <p>전화: 1660-1241</p>
+                    <p>이메일: supportree1660@naver.com</p>
+                    <p>운영시간: 평일 9:00 ~ 18:00</p>
+                </div>
+
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="https://www.genspark.ai/api/files/s/zkcrRd17" alt="Supportree" class="footer-logo-icon">
+                        <span class="footer-logo-text">Supportree</span>
+                    </div>
+                    <p class="footer-desc">자영업자를 위한 카드매출 할인매매 솔루션</p>
+                    <h4>빠른 상담</h4>
+                    <a href="https://pf.kakao.com/_Ecxhxon/chat" target="_blank" class="footer-btn">카카오채널 상담</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Supportree. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

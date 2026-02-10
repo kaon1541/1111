@@ -1,0 +1,22 @@
+⚠️ CRITICAL: SQLite Reserved Word Avoidance
+
+This project DOES NOT use "order" as a column name.
+
+All tables use "display_order" instead to avoid SQLite syntax errors.
+
+DO NOT auto-generate schemas with "order" column.
+
+Tables and their sort columns:
+- users: no sort column
+- blog_posts: no sort column (uses created_at)
+- notices: no sort column (uses created_at)
+- faq_items: display_order (NOT "order")
+
+Schema files:
+- init.sql (PRIMARY - use this!)
+- schema.sql (backup)
+- migrations/0001_initial_schema.sql (migration)
+
+All schema files use "display_order" consistently.
+
+If you see "order" in any SQL, it's a mistake!

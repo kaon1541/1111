@@ -1,0 +1,44 @@
+⚠️⚠️⚠️ 중요한 공지 ⚠️⚠️⚠️
+
+이 프로젝트는 젠스파크/Cloudflare Workers 배포를 지원하지 않습니다!
+
+계속해서 다음 오류가 발생합니다:
+"Database exists but could not retrieve ID"
+"Deployment failed with exit code: 1"
+
+이유:
+- 플랫폼이 자동으로 D1 데이터베이스를 생성하려고 시도
+- 하지만 이 프로젝트는 100% 정적 웹사이트
+- 데이터베이스가 전혀 필요 없음
+- 플랫폼의 자동 감지 시스템을 우회할 수 없음
+
+해결책:
+이 플랫폼을 포기하고 다음 중 하나를 사용하세요:
+
+1. GitHub Pages (5분)
+   - github.com에서 저장소 생성
+   - Settings → Pages 활성화
+   - 완료!
+
+2. Netlify (10초) ⭐ 가장 빠름
+   - app.netlify.com/drop 접속
+   - 폴더 드래그 앤 드롭
+   - 완료!
+
+3. Vercel (2분)
+   - vercel.com 접속
+   - GitHub 저장소 연결
+   - 완료!
+
+배포할 파일 (6개만):
+- index.html
+- blog.html
+- notices.html
+- style.css
+- script.js
+- loading.css
+
+자세한 내용은 FINAL_SOLUTION.md 파일을 읽어보세요.
+
+더 이상 오류와 싸우지 마세요!
+Netlify를 사용하면 10초 만에 끝납니다.

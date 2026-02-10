@@ -1,0 +1,29 @@
+⚠️ IMPORTANT: This is a STATIC WEBSITE
+
+This project does NOT require:
+- Cloudflare Workers
+- D1 Database
+- Any backend services
+
+This is a pure frontend static website.
+
+All files are HTML/CSS/JavaScript only.
+
+Deployment instructions:
+1. Use static hosting (GitHub Pages, Netlify, Vercel)
+2. Simply upload all files
+3. No database setup needed
+4. No Workers deployment needed
+
+If you are seeing D1 database errors:
+- This is a platform misconfiguration
+- The platform should NOT try to create databases
+- This project is 100% static
+
+Files to deploy:
+- index.html
+- blog.html
+- notices.html
+- style.css
+- script.js
+- loading.css
